@@ -4,7 +4,7 @@ rng default % For reproducibility
 
 % Define the optimization problem
 objective = @(L) objectiveFunction(L);  % Define this function to compute abs(dZ(1))
-linkLengths = [0.283,0.1,0.250,0.4]  % Initial guess for dimensions
+linkLengths = [0.2, 0.12, 0.2, 0.5];  % Initial guess for dimensions
 lb = [100,100,100,100]/1000;             % Lower bounds
 ub = [520,480,1040,1800]/1000;       % Upper bounds
 
@@ -20,7 +20,7 @@ problem = createOptimProblem('fmincon', 'objective', objective, ...
                              'nonlcon', constraints, 'options', opts);
 
 % Setup GlobalSearch
-gs = GlobalSearch('NumTrialPoints', 1000, 'Display', 'iter');
+gs = GlobalSearch( 'Display', 'iter');
 
 % Run the optimization
 [x, fval, exitflag, output, solutions] = run(gs, problem);
@@ -39,6 +39,12 @@ end
 % Define the constraints function with updated conditions
 function [c, ceq] = constraintFunction(L)
     [dZ, R] = ConvexWorkspaceComputation(L);  % Your existing function
-    c = [L(4)-1.5*L(3); 0.4 - 2*abs(R); 0.3 - abs(dZ(2));torqueValidation(dZ, R, L)];  % Updated constraints are 2*abs(R) > 300 and abs(dZ(2)) > 300
+    c = [
+        1.5* L(3) - L(4);      % Constraint: L2 <= 1.5*L1
+        L(4) - 2.5*L(3);          % Constraint: L2 <= 2*L1
+        0.4 - 2 * abs(R);       % Constraint: 2*R >= 0.4
+        0.3 - abs(dZ(2));       % Constraint: height >= 0.3
+        torqueValidation(dZ, R, L)  % Custom torque constraint(s)
+    ];
     ceq = [];  % No equality constraints
 end
