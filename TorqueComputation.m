@@ -1,7 +1,7 @@
 clear
 clc
 
-linkLengths =[0.456308251733341,0.102661259045924,0.200000000000000,0.500000000000000]
+linkLengths =[0.2,0.1,0.200000000000000,0.500000000000000]
 L= linkLengths;
 alpha = [0;2.0944;4.1888];
 % Obtener altura óptima y radio del cilindro

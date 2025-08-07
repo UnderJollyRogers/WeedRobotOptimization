@@ -2,7 +2,7 @@ clear
 clc
 
 % Example input (L = [Rb, Rp, L1, L2]), all in meters
-L = [0.456308251733341,0.102661259045924,0.200000000000000,0.500000000000000];
+L = [0.2,0.1,0.2,0.5];
 
 % Evaluate the function
 [f, c, ceq] = objectiveFunction(L);
