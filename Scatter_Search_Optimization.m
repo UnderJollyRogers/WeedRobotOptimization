@@ -41,10 +41,10 @@ end
 function [c, ceq] = constraintFunction(L)
     [dZ, R] = ConvexWorkspaceComputation(L);  % Your existing function
     c = [
-        L(3) - L(4);      % Constraint: L2 >= 1.5*L1
+        L(3) - L(4);      % Constraint: L2 >= L1
         L(4) - 2.5*L(3);          % Constraint: L2 <= 2*L1
         0.4 - 2 * abs(R);       % Constraint: 2*R >= 0.4
-        0.3 - abs(dZ(1)-dZ(2));       % Constraint: height >= 0.3
+        0.35 - abs(dZ(1)-dZ(2));       % Constraint: height >= 0.3
         torqueValidation(dZ, R, L);  % Custom torque constraint(s)
     ];
     ceq = [L(1) - 0.2294;
