@@ -51,7 +51,7 @@ surf(Xn,Yn,Z(1)*ones(size(Xn)));
 for ii = 1:numel(Z)
     [Xw, Yw] = WorkspaceinZlevel(L1, L2, LA1, Z(ii), t);
     plot3(Xw,Yw,Z(ii)*ones(size(Xw)),'k','Linewidth',1.5);
-    surf(Xn,Yn,Z(ii)*ones(size(Xn)));
+    surf(Xn,Yn,Z(ii)*ones(size(Xn)),'EdgeColor',[0,1,0]);
 end
 
 hold off; shading interp;
