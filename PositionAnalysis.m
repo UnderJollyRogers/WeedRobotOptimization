@@ -1,6 +1,6 @@
 % DPR02PositionAnalysis
 clear; clc;
-
+filename = 'trajectory.gif';
 %% Parameters
 L = [0.229400000000000 0.108200000000000 0.287780011578225 0.431670017367337]*1000;
 alpha = deg2rad([0,120,240]);
@@ -8,7 +8,7 @@ alpha = deg2rad([0,120,240]);
 [dZ, Rmax] = ConvexWorkspaceComputation(L);
 m = 15;
 h = abs(dZ(1) - dZ(2));
-n_layers = 10;
+n_layers = 5;
 dh = h / n_layers;
 
 % Paths container
@@ -33,6 +33,8 @@ for k = 1:n_layers
     % Update starting height
     z_start = z_end;
 end
+[P, V, A] = LinearPath([0, Rmax, z_start], [0, 0, dZ(2)], 2, m);
+P_all = [P_all, P];
 % [P3, V3, A3] = CylinderZaxisPath([100,0,-200], [-100,0,-100], 3, m);
 % [P4, V4, A4] = LinearPath([-100,0,-100], [0,0,-50], 2, m);
 % [P5, V5, A5] = LinearPath([0,0,-50], [0,0,0], 1, m);
@@ -52,7 +54,24 @@ for ii = 1:n
     hold on;
     plot3(Pn(1,1:ii),Pn(2,1:ii),Pn(3,1:ii),'-g');
     hold off;
-    pause(0.01);
+    xlabel('X'); ylabel('Y'); zlabel('Z');
+    title('Delta Robot Trajectory');
+    drawnow;
+    
+    % ---- capture and convert ----
+    frame = getframe(gcf);
+    img = frame2im(frame);
+    [imind, cm] = rgb2ind(img, 256);
+
+    % ---- write to GIF ----
+    if ii == 1
+        % Create the GIF89a header explicitly
+        imwrite(imind, cm, filename, 'gif', ...
+            'Loopcount', inf, 'DelayTime', 0.05);
+    else
+        imwrite(imind, cm, filename, 'gif', ...
+            'WriteMode', 'append', 'DelayTime', 0.05);
+    end
 end
 
 % %% plot theta
