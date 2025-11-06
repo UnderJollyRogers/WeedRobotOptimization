@@ -34,11 +34,11 @@ err_norm = zeros(size(Pcloud,1),1);
 
 %% --- Loop over each point
 for k = 1:size(Pcloud,1)
-    P = Pcloud(k, :).'
+    P = Pcloud(k, :).';
     
     % 1️⃣ Inverse Kinematics
-    theta_ik = InverseKinematic_Opt(L, alpha, P);
-    
+    theta_ik = InverseKinematic(L, alpha, P);
+    theta_ik2 = InverseKinematic_Opt(L, alpha, P, theta_ik);
     % Skip invalid solutions
     if any(~isreal(theta_ik))
         err_norm(k) = NaN;
@@ -46,10 +46,9 @@ for k = 1:size(Pcloud,1)
     end
     
     % 2️⃣ Direct Kinematics (from computed angles)
-    P_recon = DirectKinematic(L, alpha, -theta_ik)
-    
+    P_recon = DirectKinematic(L, alpha, theta_ik);
     % 3️⃣ Compute reconstruction error
-    err = P - P_recon;
+    err = P - P_recon
     err_norm(k) = norm(err);
     P_reconstructed(k,:) = P_recon;
 end
@@ -62,7 +61,7 @@ end
 % fprintf('\nMean reconstruction error: %.6f mm\n', mean_err);
 % fprintf('Max reconstruction error: %.6f mm\n', max_err);
 % 
-% --- Visualization
+%% --- Visualization
 figure; hold on; grid on; axis equal;
 plot3(Pcloud(:,1), Pcloud(:,2), Pcloud(:,3), '.b', 'DisplayName', 'Original');
 plot3(P_reconstructed(:,1), P_reconstructed(:,2), P_reconstructed(:,3), '.r', 'DisplayName', 'Reconstructed');
