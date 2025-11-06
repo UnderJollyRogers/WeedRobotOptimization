@@ -30,30 +30,30 @@ function [theta, Si] = InverseKinematic(L,alpha,P)
     Si = zeros(3);
     
     % Loop for each leg
-    for ii = 1:3
+    for i = 1:3
         
         % Computation of actuator position for ii leg, see Solving theta on
         % DPR00LocalLeg
-        Rz = rotZ(alp(ii));
+        Rz = rotZ(alp(i));
         Pi = Rz.'*P;
         Coefs = [ (Pi(1) - Rb + Rp)^2 + 2*L1*(Pi(1) - Rb + Rp) + L1^2 - L2^2 + Pi(2)^2 + Pi(3)^2;
-               4*L1*Pi(3);
-               (Pi(1) - Rb + Rp)^2 - 2*L1*(Pi(1) - Rb + Rp) + L1^2 - L2^2 + Pi(2)^2 + Pi(3)^2];
+                   4*L1*Pi(3);
+                 (Pi(1) - Rb + Rp)^2 - 2*L1*(Pi(1) - Rb + Rp) + L1^2 - L2^2 + Pi(2)^2 + Pi(3)^2];
         u = roots( Coefs );
         if length(u) > 1
             u = u(2);
         end
-        theta(ii) = 2*atan( u );
+        theta(i) = 2*atan( u );
         
         if isreal(u)
             % Computation of Unit Vector of L2 in ii leg, see Graphic Approach
             % on DPR00LocalLeg
-            Rz = rotZ(alp(ii));
-            Ry = rotY(rad2deg(theta(ii)));
+            Rz = rotZ(alp(i));
+            Ry = rotY(rad2deg(theta(i)));
             OA = L1*Rz*Ry*[1,0,0].' + Rb*Rz*[1,0,0].';
             PC = P + Rp*Rz*[1,0,0].';
             AC = PC - OA;
-            Si(:,ii) = AC / norm(AC);
+            Si(:,i) = AC / norm(AC);
 %         else
 %             fprintf('No Valid Position for leg %1.0f, P = ',ii); disp(P');
         end
