@@ -1,4 +1,4 @@
-function [x, y, z] = directKinematicsFun(t, L1, L2, Rb, Rp)
+function P = directKinematicsFun(L, t)
 % directKinematics  Forward kinematics of the Delta robot using Groebner-based polynomials
 %
 %   [x, y, z] = directKinematics(t, L1, L2, Rb, Rp)
@@ -29,18 +29,21 @@ function [x, y, z] = directKinematicsFun(t, L1, L2, Rb, Rp)
     t1 = t(1);
     t2 = t(2);
     t3 = t(3);
+    % Dimensions of DPR
+    Rb = L(1); % Radius Base
+    Rp = L(2); % Radius Platform
+    L1 = L(3); % Length L1
+    L2 = L(4); % Length L2
 
     %% 1) Solve polynomial in z
     % az is a row vector of coefficients [a_n ... a_1 a_0]
-    ax = fk_coeffs_x(L1, L2, Rb, Rp, t1, t2, t3);
-    ax = double(ax(:).');   % ensure row, double precision
-
-    x_roots = roots(ax);
+    az = fk_coeffs_z(L1, L2, Rb, Rp, t1, t2, t3);
+    z_roots = roots(fliplr(az))
 
     % Keep only (approximately) real roots
-    x_real = x_roots(abs(imag(x_roots)) < 1e-9);
+    z_real = z_roots(abs(imag(z_roots)) < 1e-9);
 
-    if isempty(x_real)
+    if isempty(z_real)
         error('directKinematics:NoRealZ', ...
               'No real solution for z for the given joint angles.');
     end
@@ -49,13 +52,13 @@ function [x, y, z] = directKinematicsFun(t, L1, L2, Rb, Rp)
     % Adjust this according to your convention:
     %   - If workspace is below the base (z < 0): use min(real)
     %   - If above the base (z > 0): use max(real)
-    x = real(min(x_real));   % <- change if your convention is different
+    z = real(min(z_real));   % <- change if your convention is different
 
     %% 2) Solve polynomial in y using chosen z
-    ay = fk_coeffs_y(L1, L2, Rb, Rp, t1, t2, t3, x);
+    ay = fk_coeffs_y(L1, Rb, Rp, t1, t2, t3, z);
     ay = double(ay(:).');   % row vector
 
-    y_roots = roots(ay);
+    y_roots = roots(fliplr(ay));
     y_real = y_roots(abs(imag(y_roots)) < 1e-9);
 
     if isempty(y_real)
@@ -65,20 +68,21 @@ function [x, y, z] = directKinematicsFun(t, L1, L2, Rb, Rp)
 
     % If multiple real roots exist, you may need an additional selection rule.
     % For now, take the first one.
-    y = real(y_real(1));
+    y = real(y_real)
 
-    %% 3) Solve polynomial in z using chosen x
-    az = fk_coeffs_z(L1, L2, Rb, Rp, t1, t2, t3, x);
-    az = double(az(:).');   % row vector
+    %% 3) Solve polynomial in x using chosen z and y
+    ax = fk_coeffs_x(L1, Rb, Rp, t1, t2, t3, z);
+    ax = double(ax(:).');   % row vector
 
-    z_roots = roots(az);
-    z_real = z_roots(abs(imag(z_roots)) < 1e-9);
+    x_roots = roots(fliplr(ax))
+    x_real = x_roots(abs(imag(x_roots)) < 1e-9);
 
-    if isempty(z_real)
+    if isempty(x_real)
         error('directKinematics:NoRealX', ...
               'No real solution for x for the given y and z.');
     end
 
     % Again, if multiple real roots appear, you may impose a selection criterion.
-    z = real(z_real(1));
+    x = real(x_real(1));
+    P = [x, y, z]';
 end

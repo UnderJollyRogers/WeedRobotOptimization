@@ -46,7 +46,7 @@ for k = 1:size(Pcloud,1)
     end
     
     % 2️⃣ Direct Kinematics (from computed angles)
-    P_recon = DirectKinematic(L, alpha, theta_ik, P);
+    P_recon = directKinematicFun(L, theta_ik);
     % 3️⃣ Compute reconstruction error
     err = P - P_recon
     err_norm(k) = norm(err);
