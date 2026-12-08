@@ -1,0 +1,91 @@
+{
+ "levels": {
+  "z1": -0.14389000000000002,
+  "z12": -0.40321864858885775,
+  "y12": 0.47463808533038165,
+  "z23": -0.5773196690329676,
+  "zf": -0.7091677252244352
+ },
+ "usable": {
+  "l03": {
+   "D": 0.74,
+   "z_top": -0.18,
+   "z_bottom": -0.41,
+   "tauH": 4.576425140693154,
+   "tauE": 6.896535121340799,
+   "base_above_soil": 0.49,
+   "meets_S1": true,
+   "torque_ok": false
+  },
+  "l05": {
+   "D": 0.628,
+   "z_top": -0.2325,
+   "z_bottom": -0.4625,
+   "tauH": 4.247555247865317,
+   "tauE": 6.3887341730249405,
+   "base_above_soil": 0.5425,
+   "meets_S1": true,
+   "torque_ok": true
+  },
+  "l07": {
+   "D": 0.422,
+   "z_top": -0.305,
+   "z_bottom": -0.535,
+   "tauH": 3.8958435835317977,
+   "tauE": 5.761689267620443,
+   "base_above_soil": 0.615,
+   "meets_S1": false,
+   "torque_ok": true
+  },
+  "l03j": {
+   "D": 0.538,
+   "z_top": -0.2425,
+   "z_bottom": -0.4725,
+   "tauH": 4.106603753085326,
+   "tauE": 6.171368732565133,
+   "base_above_soil": 0.5525,
+   "meets_S1": true,
+   "torque_ok": true
+  },
+  "l05j": {
+   "D": 0.538,
+   "z_top": -0.2425,
+   "z_bottom": -0.4725,
+   "tauH": 4.106603753085326,
+   "tauE": 6.171368732565133,
+   "base_above_soil": 0.5525,
+   "meets_S1": true,
+   "torque_ok": true
+  },
+  "l07j": {
+   "D": 0.422,
+   "z_top": -0.305,
+   "z_bottom": -0.535,
+   "tauH": 3.8958435835317977,
+   "tauE": 5.761689267620443,
+   "base_above_soil": 0.615,
+   "meets_S1": false,
+   "torque_ok": true
+  },
+  "l05t": {
+   "D": 0.38,
+   "z_top": -0.3575,
+   "z_bottom": -0.5875,
+   "tauH": 3.809250201703378,
+   "tauE": 5.341189917326713,
+   "base_above_soil": 0.6675,
+   "meets_S1": false,
+   "torque_ok": true
+  }
+ },
+ "preliminary_cylinder": {
+  "D": 0.7509464539576413,
+  "z_top": -0.14389000000000002,
+  "z_bottom": -0.47398935582036306,
+  "frac_LTI_below_05": 0.27729728145500365,
+  "frac_outside_joint_range": 0.3963431858334361,
+  "frac_either": 0.4653679280167632,
+  "theta_min": -89.75715787600546,
+  "theta_max": 114.38150871047438
+ }
+}
