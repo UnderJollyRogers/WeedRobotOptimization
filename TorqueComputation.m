@@ -9,7 +9,7 @@ alpha = [0;2.0944;4.1888];
 torqueValidation(dZ, Rm, L)
 Zm = dZ(1);      % Altura fija
 rmax = Rm;       % Radio máximo del cilindro
-Tmax= 4; %Nm
+Tmax= 4.5; %Nm
 N= 50;
 Fz= 8; %N
 % Crear malla de puntos dentro del cilindro

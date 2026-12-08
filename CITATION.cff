@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the archived version below."
+title: "WeedRobotOptimization: code and data for the task-to-geometry synthesis of Delta robots for mechanical weeding"
+version: "1.0"
+date-released: "2026-12-08"
+doi: "10.5281/zenodo.24971425"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/UnderJollyRogers/WeedRobotOptimization"
+type: software
+authors:
+  - family-names: Sanjuan
+    given-names: Javier
+    affiliation: "Department of Mechanical Engineering, Universidad del Norte, Barranquilla, Colombia"
+  - family-names: Muñoz
+    given-names: Elias
+    affiliation: "Department of Mechanical Engineering, Universidad del Norte, Barranquilla, Colombia; Department of Mechanical Engineering, University of Wisconsin–Milwaukee, Milwaukee, WI, USA"
+  - family-names: Romero
+    given-names: Daniel
+    affiliation: "Department of Systems Engineering, Universidad del Norte, Barranquilla, Colombia"
+keywords:
+  - Delta robot
+  - dimensional synthesis
+  - workspace
+  - transmission index
+  - agricultural robotics
+  - mechanical weeding
+abstract: >-
+  MATLAB code of the preliminary design of a Delta robot prototype for mechanical weed extraction in
+  rice, and Python implementation of the task-to-geometry synthesis framework (closed-form workspace
+  slicing, transmission-qualified containment with the actuated-joint range, gravity-inclusive load
+  model and synthesis maps), with the experimental data of the prototype and the scripts that
+  generate every computed table and figure of the associated manuscript.
